@@ -135,7 +135,12 @@ export function AdminPage({
     setEditingCharId(c.id);
     setCharName(c.name);
     setCharAvatar(c.avatar);
-    setCharHashtags(c.hashtags.join(', '));
+    setCharHashtags(
+      c.hashtags
+        .map((t) => t.replace(/^#+/, '').trim())
+        .filter(Boolean)
+        .join(', ')
+    );
     setCharSlogan(c.slogan);
     setCharLore(c.lore);
     setCharLinksText(c.links.map((l) => `${l.label}|${l.url}`).join('\n'));
@@ -165,11 +170,10 @@ export function AdminPage({
     setNotice(null);
 
     const parsedTags = charHashtags
-      .split(/[,\s]+/)
-      .map((t) => t.trim())
+      .split(/[,，\n]+/)
+      .map((t) => t.replace(/^#+/, '').replace(/\s+/g, ' ').trim())
       .filter(Boolean)
-      .slice(0, 15)
-      .map((t) => (t.startsWith('#') ? t : `#${t}`));
+      .slice(0, 15);
 
     const parsedLinks: CharacterLink[] = charLinksText
       .split('\n')
@@ -532,9 +536,19 @@ export function AdminPage({
                       {c.name}
                     </p>
                     {c.hashtags.length > 0 && (
-                      <p className="truncate text-xs text-[#b3534d]">
-                        {c.hashtags.join(' · ')}
-                      </p>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {c.hashtags
+                          .map((t) => t.replace(/^#+/, '').trim())
+                          .filter(Boolean)
+                          .map((tag, idx) => (
+                            <span
+                              key={`${c.id}-admin-tag-${idx}`}
+                              className="rounded border border-[#5a1714]/75 bg-[#140505] px-2 py-0.5 text-[11px] font-medium text-[#e3867e]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                      </div>
                     )}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">

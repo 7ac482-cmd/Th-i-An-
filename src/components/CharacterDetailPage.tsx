@@ -160,12 +160,22 @@ export function CharacterDetailPage({
         {/* Right: Name, Hashtag, Slogan, Lore, Comments */}
         <div className="min-w-0">
           {character.hashtags.length > 0 && (
-            <p className="text-xs text-[#b5554e]">
-              {character.hashtags.join(' · ')}
-            </p>
+            <div className="mb-3 flex flex-wrap gap-2">
+              {character.hashtags
+                .map((t) => t.replace(/^#+/, '').trim())
+                .filter(Boolean)
+                .map((tag, idx) => (
+                  <span
+                    key={`${character.id}-detail-tag-${idx}`}
+                    className="rounded-md border border-[#611815]/80 bg-[#140505] px-3 py-1 text-xs font-medium text-[#e68a82]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+            </div>
           )}
 
-          <h1 className="font-display title-dark-glow mt-2 text-4xl font-semibold tracking-tight sm:text-5xl text-balance">
+          <h1 className="font-display title-dark-glow mt-1 text-4xl font-semibold tracking-tight sm:text-5xl text-balance">
             {character.name}
           </h1>
 
