@@ -22,37 +22,31 @@ export function AvatarFrame({
     size === 'thumb'
       ? 'w-12 h-12 rounded-lg'
       : size === 'detail'
-        ? 'w-full max-w-[340px] aspect-square rounded-2xl'
-        : 'w-full aspect-square rounded-xl';
+        ? 'w-full max-w-[340px] aspect-[4/5] rounded-2xl'
+        : 'w-full aspect-[4/5] rounded-xl';
 
   return (
     <div
-      className={`group/frame relative overflow-hidden bg-[#0a0303] border border-[#6e1411]/45 shadow-[0_12px_36px_-12px_rgba(158,27,20,0.45),inset_0_0_28px_rgba(120,14,12,0.35)] ${sizeClasses} ${className}`}
+      className={`group/frame relative overflow-hidden bg-[#0c0404] border border-[#7d1814]/55 shadow-[0_12px_36px_-12px_rgba(158,27,20,0.45)] ${sizeClasses} ${className}`}
     >
-      {/* Subtle frame vignette keeping character artwork bright and clear */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#9e1b14]/5 via-transparent to-[#040202]/25"
-      />
-
-      {/* Corner hairline filigree matching crimson-black theme */}
+      {/* Corner hairline filigree matching crimson-black theme without obscuring the face */}
       {size !== 'thumb' && (
         <>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-2 left-2 z-20 h-3 w-3 border-t border-l border-[#d6453a]/70"
+            className="pointer-events-none absolute top-2 left-2 z-20 h-3 w-3 border-t border-l border-[#d6453a]/75"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-2 right-2 z-20 h-3 w-3 border-t border-r border-[#d6453a]/70"
+            className="pointer-events-none absolute top-2 right-2 z-20 h-3 w-3 border-t border-r border-[#d6453a]/75"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-2 left-2 z-20 h-3 w-3 border-b border-l border-[#d6453a]/70"
+            className="pointer-events-none absolute bottom-2 left-2 z-20 h-3 w-3 border-b border-l border-[#d6453a]/75"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-2 right-2 z-20 h-3 w-3 border-b border-r border-[#d6453a]/70"
+            className="pointer-events-none absolute bottom-2 right-2 z-20 h-3 w-3 border-b border-r border-[#d6453a]/75"
           />
         </>
       )}
@@ -63,9 +57,9 @@ export function AvatarFrame({
           alt={alt}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className={`h-full w-full object-cover object-[center_20%] transition-all duration-700 ease-out ${
+          className={`h-full w-full object-cover object-[50%_12%] brightness-[1.06] contrast-[1.03] transition-all duration-700 ease-out ${
             dimmed
-              ? 'opacity-85 group-hover:opacity-100 group-hover:scale-[1.03]'
+              ? 'opacity-95 group-hover:opacity-100 group-hover:scale-[1.03]'
               : 'opacity-100 group-hover:scale-[1.03] group-hover/frame:scale-[1.02]'
           }`}
         />

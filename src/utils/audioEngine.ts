@@ -3,7 +3,7 @@ import type { MusicTrack } from '../types';
 class AudioEngine {
   private ctx: AudioContext | null = null;
   private sfxEnabled = true;
-  private musicVolume = 0.65;
+  private musicVolume = 0.8;
   private isPlaying = false;
   private activeTrack: MusicTrack | null = null;
 
@@ -46,7 +46,7 @@ class AudioEngine {
   public setVolume(vol: number) {
     this.musicVolume = Math.max(0, Math.min(1, vol));
     if (this.masterGain && this.ctx) {
-      this.masterGain.gain.setTargetAtTime(this.musicVolume * 0.35, this.ctx.currentTime, 0.08);
+      this.masterGain.gain.setTargetAtTime(this.musicVolume * 0.48, this.ctx.currentTime, 0.08);
     }
     if (this.htmlAudio) {
       this.htmlAudio.volume = this.musicVolume;
@@ -69,7 +69,7 @@ class AudioEngine {
     osc.frequency.setValueAtTime(520, now);
     osc.frequency.exponentialRampToValueAtTime(680, now + 0.045);
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.065, now + 0.01);
+    gain.gain.linearRampToValueAtTime(0.095, now + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -87,7 +87,7 @@ class AudioEngine {
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(340, now);
     osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
-    gain.gain.setValueAtTime(0.13, now);
+    gain.gain.setValueAtTime(0.18, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -107,7 +107,7 @@ class AudioEngine {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(f, now + idx * 0.06);
       gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
-      gain.gain.linearRampToValueAtTime(0.11, now + idx * 0.06 + 0.05);
+      gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.06 + 0.05);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.9);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -131,7 +131,7 @@ class AudioEngine {
       osc.frequency.setValueAtTime(440, now);
       osc.frequency.exponentialRampToValueAtTime(293.66, now + 0.12);
     }
-    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.setValueAtTime(0.2, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -149,7 +149,7 @@ class AudioEngine {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(260, now);
     osc.frequency.exponentialRampToValueAtTime(390, now + 0.11);
-    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.setValueAtTime(0.14, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -178,7 +178,7 @@ class AudioEngine {
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(2200, now);
+    filter.frequency.setValueAtTime(2400, now);
     filter.connect(ctx.destination);
 
     // Warm fundamental note
@@ -187,12 +187,12 @@ class AudioEngine {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, now);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.46);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
     osc.connect(gain);
     gain.connect(filter);
     osc.start(now);
-    osc.stop(now + 0.48);
+    osc.stop(now + 0.5);
 
     // Delicate octave shimmer for soft harp-like resonance
     const harmonic = ctx.createOscillator();
@@ -200,12 +200,12 @@ class AudioEngine {
     harmonic.type = 'triangle';
     harmonic.frequency.setValueAtTime(freq * 2, now);
     harmonicGain.gain.setValueAtTime(0.0001, now);
-    harmonicGain.gain.linearRampToValueAtTime(0.045, now + 0.015);
-    harmonicGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+    harmonicGain.gain.linearRampToValueAtTime(0.07, now + 0.015);
+    harmonicGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
     harmonic.connect(harmonicGain);
     harmonicGain.connect(filter);
     harmonic.start(now);
-    harmonic.stop(now + 0.28);
+    harmonic.stop(now + 0.3);
   }
 
   public playNotification() {
@@ -219,7 +219,7 @@ class AudioEngine {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now + idx * 0.09);
       gain.gain.setValueAtTime(0.0001, now + idx * 0.09);
-      gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.09 + 0.02);
+      gain.gain.linearRampToValueAtTime(0.18, now + idx * 0.09 + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.35);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -363,7 +363,7 @@ class AudioEngine {
 
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.001, ctx.currentTime);
-    master.gain.linearRampToValueAtTime(this.musicVolume * 0.35, ctx.currentTime + 1.2);
+    master.gain.linearRampToValueAtTime(this.musicVolume * 0.48, ctx.currentTime + 1.2);
     master.connect(ctx.destination);
     this.masterGain = master;
 

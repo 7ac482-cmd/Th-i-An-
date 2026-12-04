@@ -58,7 +58,7 @@ export default function App() {
   // Music player state
   const [currentTrackId, setCurrentTrackId] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [volume, setVolume] = useState(0.65);
+  const [volume, setVolume] = useState(0.8);
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
 
   const tracksRef = useRef<MusicTrack[]>(tracks);
